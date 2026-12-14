@@ -60,7 +60,7 @@ it('approves with the approver name', function () {
 
     Livewire::test(EditRiskAssessment::class, ['record' => $assessment->getKey()])
         ->callAction('approve', ['approved_by' => 'Anna Schmidt (DPO)'])
-        ->assertHasNoActionErrors();
+        ->assertHasNoFormErrors();
 
     expect($assessment->fresh())
         ->status->toBe(AssessmentStatus::Approved)
